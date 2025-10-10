@@ -30,25 +30,28 @@ class RoverTest {
         assertThat(actual).isEqualTo(expectedRover)
     }
 
+    private fun Rover.alsoAssertFacing(facing: Direction) =
+        this.also { assertThat(it).isEqualTo(Rover(facing = facing)) }
+    
     @Test
     fun `A Rover can turn right and left`() {
         val rover = Rover(facing = North)
         rover.receiveCommands(Right)
-            .also { assertThat(it).isEqualTo(Rover(facing = East)) }
+            .alsoAssertFacing(facing = East)
             .receiveCommands(Right)
-            .also { assertThat(it).isEqualTo(Rover(facing = South)) }
+            .alsoAssertFacing(facing = South)
             .receiveCommands(Right)
-            .also { assertThat(it).isEqualTo(Rover(facing = West)) }
+            .alsoAssertFacing(facing = West)
             .receiveCommands(Right)
-            .also { assertThat(it).isEqualTo(Rover(facing = North)) }
+            .alsoAssertFacing(facing = North)
             .receiveCommands(Left)
-            .also { assertThat(it).isEqualTo(Rover(facing = West)) }
+            .alsoAssertFacing(facing = West)
             .receiveCommands(Left)
-            .also { assertThat(it).isEqualTo(Rover(facing = South)) }
+            .alsoAssertFacing(facing = South)
             .receiveCommands(Left)
-            .also { assertThat(it).isEqualTo(Rover(facing = East)) }
+            .alsoAssertFacing(facing = East)
             .receiveCommands(Left)
-            .also { assertThat(it).isEqualTo(Rover(facing = North)) }
+            .alsoAssertFacing(facing = North)
     }
 
     @Test
