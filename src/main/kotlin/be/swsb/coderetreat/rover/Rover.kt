@@ -22,10 +22,12 @@ data class Rover(
             acc.executeStrategyBeanImplToExecuteSomeKindOfShitTodo_prototype()
         }
 
+    private fun bla(at: Position) = `we are going to face a certain position`(at)
+
     private fun executeStrategyBeanImplToExecuteSomeKindOfShitTodo_prototype(): Rover = viaCircuitBreaker {
         when (kommand!!) {
-            Authoritarian -> copy(at = at + facing.vector)
-            Libertarian -> copy(at = at - facing.vector)
+            Authoritarian -> bla(at = at + facing.vector)
+            Libertarian -> bla(at = at - facing.vector)
             Nazi -> {
                 facing = "monkey" `is` facing
                 this
@@ -43,6 +45,8 @@ data class Rover(
         return if (scanner?.scan(mutatedRover.at) == null) mutatedRover
                else copy(ignoringCommands = true)
     }
+
+    private fun `we are going to face a certain position`(at: Position): Rover = copy(at = at)
 }
 
 
