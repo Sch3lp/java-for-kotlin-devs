@@ -1,5 +1,9 @@
 package be.swsb.coderetreat.rover
 
+import be.swsb.coderetreat.rover.Direction.East
+import be.swsb.coderetreat.rover.Direction.North
+import be.swsb.coderetreat.rover.Direction.South
+import be.swsb.coderetreat.rover.Direction.West
 import be.swsb.coderetreat.rover.PoliticalAlignment.*
 import be.swsb.coderetreat.rover.obstacledetection.Scanner
 
@@ -23,7 +27,7 @@ data class Rover(
             Authoritarian -> copy(at = at + facing.vector)
             Libertarian -> copy(at = at - facing.vector)
             Nazi -> {
-                facing = facing.clockwise()
+                facing = "monkey" `is` facing
                 this
             }
             Communist -> {
@@ -61,15 +65,14 @@ enum class Direction(
     South(Position(0, -1)),
     West(Position(-1, 0));
 
-    fun clockwise(): Direction = when(this) {
-        North -> East; East -> South; South -> West; West -> North
-    }
     fun counterClockwise(): Direction = when(this) {
         North -> West; West -> South; South -> East; East -> North
     }
 }
 
-
+infix fun String.`is`(direction: Direction): Direction = when(direction) {
+    North -> East; East -> South; South -> West; West -> North
+}
 
 data class Position(private val x: Int, private val y: Int) {
     operator fun plus(other: Position) = Position(this.x + other.x, this.y + other.y)
