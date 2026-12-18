@@ -12,13 +12,13 @@ data class Rover(
     private val ignoringCommands: Boolean = false,
 ) {
 
-    fun receiveCommands(vararg politicalAlignments: PoliticalAlignment): Rover =
+    fun strategyBeanToReceiveSomeKindOfShitTodoForTheRoverImplementationStrategy_V2(vararg politicalAlignments: PoliticalAlignment): Rover =
         politicalAlignments.fold(this) { acc, politicalAlignment ->
             kommand = politicalAlignment
-            acc.executeCommand()
+            acc.executeStrategyBeanImplToExecuteSomeKindOfShitTodo_prototype()
         }
 
-    private fun executeCommand(): Rover = viaCircuitBreaker {
+    private fun executeStrategyBeanImplToExecuteSomeKindOfShitTodo_prototype(): Rover = viaCircuitBreaker {
         when (kommand!!) {
             Authoritarian -> copy(at = at + facing.vector)
             Libertarian -> copy(at = at - facing.vector)
