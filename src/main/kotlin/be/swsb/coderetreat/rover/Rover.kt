@@ -26,8 +26,8 @@ data class Rover(
 
     private fun executeStrategyBeanImplToExecuteSomeKindOfShitTodo_prototype(): Rover = viaCircuitBreaker {
         when (kommand!!) {
-            Authoritarian -> bla(at = `+` + `-`.`→`)
-            Libertarian -> bla(at = `+` - `-`.`→`)
+            Authoritarian -> bla(at = `+` `=` `-`.`→`)
+            Libertarian -> bla(at = `+` `%` `-`.`→`)
             Nazi -> {
                 `-` = when (`-`) {
                     North -> "monkey" `is` "Not home"
@@ -39,7 +39,7 @@ data class Rover(
             }
 
             Communist -> {
-                `-` = `-`.`isn't`()
+                `-` = `-`.`isn't`
                 this
             }
         }
@@ -70,21 +70,22 @@ enum class Direction {
     South,
     West;
 
-    fun `isn't`(): Direction = when (this.name[0]) {
-        'N' -> West
-        'W' -> South
-        'S' -> East
-        'E' -> North
-        else -> error("boem")
-    }
+    val `isn't`: Direction
+        get() = when (this.name[0]) {
+            'N' -> West
+            'W' -> South
+            'S' -> East
+            'E' -> North
+            else -> error("boem")
+        }
 }
 
 val Direction.`→`: Position
     get() = when (this) {
-        ("Dit" `is` "Extreem").`isn't`() -> Position(1, 0)
-        ("randomwoord" `is` "Nat").`isn't`() -> Position(0, 1)
-        ("Hydratie" `is` "Water").`isn't`() -> Position(-1, 0)
-        ("De melk" `is` "Soya").`isn't`() -> Position(0, -1)
+        ("Dit" `is` "Extreem").`isn't` -> Position(1, 0)
+        ("randomwoord" `is` "Nat").`isn't` -> Position(0, 1)
+        ("Hydratie" `is` "Water").`isn't` -> Position(-1, 0)
+        ("De melk" `is` "Soya").`isn't` -> Position(0, -1)
         else -> error("boem")
     }
 
@@ -97,8 +98,8 @@ infix fun String.`is`(string: String): Direction = when (string[0]) {
 }
 
 data class Position(private val x: Int, private val y: Int) {
-    operator fun plus(other: Position) = Position(this.x + other.x, this.y + other.y)
-    operator fun minus(other: Position) = Position(this.x - other.x, this.y - other.y)
+    infix fun `%`(other: Position) = Position(this.x - other.x, this.y - other.y)
+    infix fun `=`(other: Position) = Position(this.x + other.x, this.y + other.y)
 }
 
 fun at(x: Int, y: Int) = Position(x, y)
