@@ -22,8 +22,14 @@ data class Rover(
         when (kommand!!) {
             Authoritarian -> copy(at = at + facing.vector)
             Libertarian -> copy(at = at - facing.vector)
-            Nazi -> apply { facing = facing.clockwise() }
-            Communist -> apply { facing = facing.counterClockwise() }
+            Nazi -> {
+                facing = facing.clockwise()
+                this
+            }
+            Communist -> {
+                facing = facing.counterClockwise()
+                this
+            }
         }
     }
 
