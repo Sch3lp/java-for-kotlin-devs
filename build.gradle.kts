@@ -4,5 +4,8 @@ plugins {
 
 dependencies {
     compileOnly("org.jspecify:jspecify:1.0.0")
-    annotationProcessor("org.jspecify:jspecify:1.0.0")
+    testImplementation(kotlin("test"))
+}
+repositories {
+    mavenCentral()
 }
