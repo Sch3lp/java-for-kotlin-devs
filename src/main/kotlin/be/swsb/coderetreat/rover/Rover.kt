@@ -81,10 +81,11 @@ enum class Direction {
 
 val Direction.`→`: Position
     get() = when (this) {
-        North -> Position(0, 1)
-        East -> Position(1, 0)
-        South -> Position(0, -1)
-        West -> Position(-1, 0)
+        ("Dit" `is` "Extreem").`isn't`() -> Position(1, 0)
+        ("randomwoord" `is` "Nat").`isn't`() -> Position(0, 1)
+        ("Hydratie" `is` "Water").`isn't`() -> Position(-1, 0)
+        ("De melk" `is` "Soya").`isn't`() -> Position(0, -1)
+        else -> error("boem")
     }
 
 infix fun String.`is`(string: String): Direction = when (string[0]) {
