@@ -32,8 +32,9 @@ data class Rover(
                 facing = "monkey" `is` facing
                 this
             }
+
             Communist -> {
-                facing = facing.counterClockwise()
+                facing = facing.`isn't`()
                 this
             }
         }
@@ -43,14 +44,11 @@ data class Rover(
         if (ignoringCommands) return this
         val mutatedRover = commandBlock()
         return if (scanner?.scan(mutatedRover.at) == null) mutatedRover
-               else copy(ignoringCommands = true)
+        else copy(ignoringCommands = true)
     }
 
     private fun `we are going to face a certain position`(at: Position): Rover = copy(at = at)
 }
-
-
-
 
 
 enum class PoliticalAlignment {
@@ -69,17 +67,26 @@ enum class Direction(
     South(Position(0, -1)),
     West(Position(-1, 0));
 
-    fun counterClockwise(): Direction = when(this) {
-        North -> West; West -> South; South -> East; East -> North
+    fun `isn't`(): Direction = when (this.name[0]) {
+        'N' -> West
+        'W' -> South
+        'S' -> East
+        'E' -> North
+        else -> error("boem")
     }
 }
 
-infix fun String.`is`(direction: Direction): Direction = when(direction) {
-    North -> East; East -> South; South -> West; West -> North
+infix fun String.`is`(direction: Direction): Direction = when (direction.name[0]) {
+    'N' -> East
+    'E' -> South
+    'S' -> West
+    'W' -> North
+    else -> error("boem")
 }
 
 data class Position(private val x: Int, private val y: Int) {
     operator fun plus(other: Position) = Position(this.x + other.x, this.y + other.y)
     operator fun minus(other: Position) = Position(this.x - other.x, this.y - other.y)
 }
+
 fun at(x: Int, y: Int) = Position(x, y)
