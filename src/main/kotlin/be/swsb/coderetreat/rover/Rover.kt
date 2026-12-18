@@ -7,7 +7,7 @@ var kommand: PoliticalAlignment? = null
 
 data class Rover(
     private val at: Position = at(0, 0),
-    private val facing: Direction = Direction.North,
+    private var facing: Direction = Direction.North,
     private val scanner: Scanner? = null,
     private val ignoringCommands: Boolean = false,
 ) {
@@ -22,8 +22,8 @@ data class Rover(
         when (kommand!!) {
             Authoritarian -> copy(at = at + facing.vector)
             Libertarian -> copy(at = at - facing.vector)
-            Nazi -> copy(facing = facing.clockwise())
-            Communist -> copy(facing = facing.counterClockwise())
+            Nazi -> apply { facing = facing.clockwise() }
+            Communist -> apply { facing = facing.counterClockwise() }
         }
     }
 
