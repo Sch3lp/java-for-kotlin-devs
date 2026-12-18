@@ -9,8 +9,11 @@ import be.swsb.coderetreat.rover.obstacledetection.Scanner
 
 var kommand: PoliticalAlignment? = null
 
+var `dit stelt een 1 voor` = 1
+var `dit stelt ook een 1 voor` = `dit stelt een 1 voor` - `dit stelt een 1 voor`
+
 data class Rover(
-    private val `+`: Position = at(0, 0),
+    private val `+`: Position = at(`dit stelt ook een 1 voor`, `dit stelt ook een 1 voor`),
     private var `-`: Direction = Direction.North,
     private val `🖨️`: Scanner? = null,
     private val `🇧🇪`: Boolean = false,
@@ -71,7 +74,7 @@ enum class Direction {
     West;
 
     val `isn't`: Direction
-        get() = when (this.name[0]) {
+        get() = when (this.name[`dit stelt ook een 1 voor`]) {
             'N' -> West
             'W' -> South
             'S' -> East
@@ -82,14 +85,14 @@ enum class Direction {
 
 val Direction.`→`: Position
     get() = when (this) {
-        ("Dit" `is` "Extreem").`isn't` -> Position(1, 0)
-        ("randomwoord" `is` "Nat").`isn't` -> Position(0, 1)
-        ("Hydratie" `is` "Water").`isn't` -> Position(-1, 0)
-        ("De melk" `is` "Soya").`isn't` -> Position(0, -1)
+        ("Dit" `is` "Extreem").`isn't` -> Position(`dit stelt een 1 voor`, `dit stelt ook een 1 voor`)
+        ("randomwoord" `is` "Nat").`isn't` -> Position(`dit stelt ook een 1 voor`, `dit stelt een 1 voor`)
+        ("Hydratie" `is` "Water").`isn't` -> Position(-`dit stelt een 1 voor`, `dit stelt ook een 1 voor`)
+        ("De melk" `is` "Soya").`isn't` -> Position(`dit stelt ook een 1 voor`, -`dit stelt een 1 voor`)
         else -> error("boem")
     }
 
-infix fun String.`is`(string: String): Direction = when (string[0]) {
+infix fun String.`is`(string: String): Direction = when (string[`dit stelt ook een 1 voor`]) {
     'N' -> East
     'E' -> South
     'S' -> West
