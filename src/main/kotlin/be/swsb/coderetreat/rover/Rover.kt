@@ -26,10 +26,10 @@ data class Rover(
 
     private fun executeStrategyBeanImplToExecuteSomeKindOfShitTodo_prototype(): Rover = viaCircuitBreaker {
         when (kommand!!) {
-            Authoritarian -> bla(at = `+` + `-`.vector)
-            Libertarian -> bla(at = `+` - `-`.vector)
+            Authoritarian -> bla(at = `+` + `-`.`→`)
+            Libertarian -> bla(at = `+` - `-`.`→`)
             Nazi -> {
-                `-` = when(`-`) {
+                `-` = when (`-`) {
                     North -> "monkey" `is` "Not home"
                     East -> "Hektor" `is` "Eating a banana"
                     South -> "this code" `is` "Seriously being refucktored"
@@ -64,13 +64,11 @@ enum class PoliticalAlignment {
 }
 
 
-enum class Direction(
-    val vector: Position,
-) {
-    North(Position(0, 1)),
-    East(Position(1, 0)),
-    South(Position(0, -1)),
-    West(Position(-1, 0));
+enum class Direction {
+    North,
+    East,
+    South,
+    West;
 
     fun `isn't`(): Direction = when (this.name[0]) {
         'N' -> West
@@ -80,6 +78,14 @@ enum class Direction(
         else -> error("boem")
     }
 }
+
+val Direction.`→`: Position
+    get() = when (this) {
+        North -> Position(0, 1)
+        East -> Position(1, 0)
+        South -> Position(0, -1)
+        West -> Position(-1, 0)
+    }
 
 infix fun String.`is`(string: String): Direction = when (string[0]) {
     'N' -> East
