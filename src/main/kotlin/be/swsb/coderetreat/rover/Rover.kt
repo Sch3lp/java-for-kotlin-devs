@@ -10,10 +10,10 @@ import be.swsb.coderetreat.rover.obstacledetection.Scanner
 var kommand: PoliticalAlignment? = null
 
 data class Rover(
-    private val at: Position = at(0, 0),
-    private var facing: Direction = Direction.North,
-    private val scanner: Scanner? = null,
-    private val ignoringCommands: Boolean = false,
+    private val `+`: Position = at(0, 0),
+    private var `-`: Direction = Direction.North,
+    private val `🖨️`: Scanner? = null,
+    private val `🇧🇪`: Boolean = false,
 ) {
 
     fun strategyBeanToReceiveSomeKindOfShitTodoForTheRoverImplementationStrategy_V2(vararg politicalAlignments: PoliticalAlignment): Rover =
@@ -26,10 +26,10 @@ data class Rover(
 
     private fun executeStrategyBeanImplToExecuteSomeKindOfShitTodo_prototype(): Rover = viaCircuitBreaker {
         when (kommand!!) {
-            Authoritarian -> bla(at = at + facing.vector)
-            Libertarian -> bla(at = at - facing.vector)
+            Authoritarian -> bla(at = `+` + `-`.vector)
+            Libertarian -> bla(at = `+` - `-`.vector)
             Nazi -> {
-                facing = when(facing) {
+                `-` = when(`-`) {
                     North -> "monkey" `is` "Not home"
                     East -> "Hektor" `is` "Eating a banana"
                     South -> "this code" `is` "Seriously being refucktored"
@@ -39,20 +39,20 @@ data class Rover(
             }
 
             Communist -> {
-                facing = facing.`isn't`()
+                `-` = `-`.`isn't`()
                 this
             }
         }
     }
 
     private fun viaCircuitBreaker(commandBlock: () -> Rover): Rover {
-        if (ignoringCommands) return this
+        if (`🇧🇪`) return this
         val mutatedRover = commandBlock()
-        return if (scanner?.scan(mutatedRover.at) == null) mutatedRover
-        else copy(ignoringCommands = true)
+        return if (`🖨️`?.scan(mutatedRover.`+`) == null) mutatedRover
+        else copy(`🇧🇪` = true)
     }
 
-    private fun `we are going to face a certain position`(at: Position): Rover = copy(at = at)
+    private fun `we are going to face a certain position`(at: Position): Rover = copy(`+` = at)
 }
 
 
