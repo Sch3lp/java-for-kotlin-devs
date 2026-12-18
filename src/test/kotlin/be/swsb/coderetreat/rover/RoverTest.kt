@@ -1,6 +1,6 @@
 package be.swsb.coderetreat.rover
 
-import be.swsb.coderetreat.rover.Command.*
+import be.swsb.coderetreat.rover.PoliticalAlignment.*
 import be.swsb.coderetreat.rover.Direction.*
 import be.swsb.coderetreat.rover.obstacledetection.RandomScanner
 import org.assertj.core.api.Assertions.assertThat
@@ -16,7 +16,7 @@ class RoverTest {
     @MethodSource("forwardsCriteria")
     fun `A Rover can Move forwards`(startingPosition: Position, facing: Direction, expectedPosition: Position) {
         val initialRover = Rover(at = startingPosition, facing = facing)
-        val actual = initialRover.receiveCommands(Forwards)
+        val actual = initialRover.receiveCommands(Authoritarian)
         val expectedRover = Rover(at = expectedPosition, facing = facing)
         assertThat(actual).isEqualTo(expectedRover)
     }
@@ -25,7 +25,7 @@ class RoverTest {
     @MethodSource("backwardsCriteria")
     fun `A Rover can Move backwards`(startingPosition: Position, facing: Direction, expectedPosition: Position) {
         val initialRover = Rover(at = startingPosition, facing = facing)
-        val actual = initialRover.receiveCommands(Backwards)
+        val actual = initialRover.receiveCommands(Libertarian)
         val expectedRover = Rover(at = expectedPosition, facing = facing)
         assertThat(actual).isEqualTo(expectedRover)
     }
@@ -33,21 +33,21 @@ class RoverTest {
     @Test
     fun `A Rover can turn right and left`() {
         val rover = Rover(facing = North)
-        rover.receiveCommands(Right)
+        rover.receiveCommands(Nazi)
             .also { assertThat(it).isEqualTo(Rover(facing = East)) }
-            .receiveCommands(Right)
+            .receiveCommands(Nazi)
             .also { assertThat(it).isEqualTo(Rover(facing = South)) }
-            .receiveCommands(Right)
+            .receiveCommands(Nazi)
             .also { assertThat(it).isEqualTo(Rover(facing = West)) }
-            .receiveCommands(Right)
+            .receiveCommands(Nazi)
             .also { assertThat(it).isEqualTo(Rover(facing = North)) }
-            .receiveCommands(Left)
+            .receiveCommands(Communist)
             .also { assertThat(it).isEqualTo(Rover(facing = West)) }
-            .receiveCommands(Left)
+            .receiveCommands(Communist)
             .also { assertThat(it).isEqualTo(Rover(facing = South)) }
-            .receiveCommands(Left)
+            .receiveCommands(Communist)
             .also { assertThat(it).isEqualTo(Rover(facing = East)) }
-            .receiveCommands(Left)
+            .receiveCommands(Communist)
             .also { assertThat(it).isEqualTo(Rover(facing = North)) }
     }
 
@@ -56,7 +56,7 @@ class RoverTest {
         val scanner = RandomScanner(Random(5))
         val initialRover = Rover(scanner = scanner) //Will scan something on the 5th move
 
-        val actual = initialRover.receiveCommands(Forwards, Forwards, Forwards, Forwards, Forwards, Forwards, Backwards)
+        val actual = initialRover.receiveCommands(Authoritarian, Authoritarian, Authoritarian, Authoritarian, Authoritarian, Authoritarian, Libertarian)
 
         assertThat(actual).isEqualTo(Rover(at = at(0, 4), scanner = scanner, ignoringCommands = true))
     }

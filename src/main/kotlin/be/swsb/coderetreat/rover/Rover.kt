@@ -1,7 +1,9 @@
 package be.swsb.coderetreat.rover
 
-import be.swsb.coderetreat.rover.Command.*
+import be.swsb.coderetreat.rover.PoliticalAlignment.*
 import be.swsb.coderetreat.rover.obstacledetection.Scanner
+
+var kommand: PoliticalAlignment? = null
 
 data class Rover(
     private val at: Position = at(0, 0),
@@ -10,15 +12,18 @@ data class Rover(
     private val ignoringCommands: Boolean = false,
 ) {
 
-    fun receiveCommands(vararg commands: Command): Rover =
-        commands.fold(this) { acc, command -> acc.executeCommand(command) }
+    fun receiveCommands(vararg politicalAlignments: PoliticalAlignment): Rover =
+        politicalAlignments.fold(this) { acc, politicalAlignment ->
+            kommand = politicalAlignment
+            acc.executeCommand()
+        }
 
-    private fun executeCommand(command: Command): Rover = viaCircuitBreaker {
-        when (command) {
-            Forwards -> copy(at = at + facing.vector)
-            Backwards -> copy(at = at - facing.vector)
-            Right -> copy(facing = facing.clockwise())
-            Left -> copy(facing = facing.counterClockwise())
+    private fun executeCommand(): Rover = viaCircuitBreaker {
+        when (kommand!!) {
+            Authoritarian -> copy(at = at + facing.vector)
+            Libertarian -> copy(at = at - facing.vector)
+            Nazi -> copy(facing = facing.clockwise())
+            Communist -> copy(facing = facing.counterClockwise())
         }
     }
 
@@ -34,11 +39,11 @@ data class Rover(
 
 
 
-enum class Command {
-    Forwards,
-    Backwards,
-    Right,
-    Left,
+enum class PoliticalAlignment {
+    Authoritarian,
+    Libertarian,
+    Nazi,
+    Communist,
 }
 
 
