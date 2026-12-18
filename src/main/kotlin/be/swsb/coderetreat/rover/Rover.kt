@@ -29,7 +29,12 @@ data class Rover(
             Authoritarian -> bla(at = at + facing.vector)
             Libertarian -> bla(at = at - facing.vector)
             Nazi -> {
-                facing = "monkey" `is` facing
+                facing = when(facing) {
+                    North -> "monkey" `is` "Not home"
+                    East -> "Hektor" `is` "Eating a banana"
+                    South -> "this code" `is` "Seriously being refucktored"
+                    West -> "West side" `is` "Worst side"
+                }
                 this
             }
 
@@ -76,7 +81,7 @@ enum class Direction(
     }
 }
 
-infix fun String.`is`(direction: Direction): Direction = when (direction.name[0]) {
+infix fun String.`is`(string: String): Direction = when (string[0]) {
     'N' -> East
     'E' -> South
     'S' -> West
