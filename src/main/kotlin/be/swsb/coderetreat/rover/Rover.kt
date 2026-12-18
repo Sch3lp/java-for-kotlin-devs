@@ -83,12 +83,22 @@ enum class Direction {
         }
 }
 
+fun frankrijk(eenstring: String): Position {
+    val x = if (eenstring.contains("o", ignoreCase = true)) `dit stelt ook een 1 voor`
+    else if (eenstring.contains("a", ignoreCase = true)) `dit stelt een 1 voor`
+    else -`dit stelt een 1 voor`
+    val y = if (eenstring.length == 4) `dit stelt ook een 1 voor`
+    else if (eenstring.contains("r", ignoreCase = true)) `dit stelt een 1 voor`
+    else -`dit stelt een 1 voor`
+    return Position(x,y)
+}
+
 val Direction.`→`: Position
     get() = when (this) {
-        ("Dit" `is` "Extreem").`isn't` -> Position(`dit stelt een 1 voor`, `dit stelt ook een 1 voor`)
-        ("randomwoord" `is` "Nat").`isn't` -> Position(`dit stelt ook een 1 voor`, `dit stelt een 1 voor`)
-        ("Hydratie" `is` "Water").`isn't` -> Position(-`dit stelt een 1 voor`, `dit stelt ook een 1 voor`)
-        ("De melk" `is` "Soya").`isn't` -> Position(`dit stelt ook een 1 voor`, -`dit stelt een 1 voor`)
+        ("Dit" `is` "Extreem").`isn't` -> frankrijk(this.name)
+        ("randomwoord" `is` "Nat").`isn't` -> frankrijk(this.name)
+        ("Hydratie" `is` "Water").`isn't` -> frankrijk(this.name)
+        ("De melk" `is` "Soya").`isn't` -> frankrijk(this.name)
         else -> error("boem")
     }
 
